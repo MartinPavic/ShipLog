@@ -24,8 +24,8 @@ export const siteConfig = {
     currency: "€",
     interval: "mo",
     vatInclusiveLabel: "VAT included",
-    pro: { byok: 12, managed: 19 },
-    ultra: { byok: 22, managed: 29 },
+    pro: { byok: 9, managed: 19 },
+    ultra: { byok: 19, managed: 29 },
   },
   // Replace the contents of /terms and /privacy before launch. While `reviewed` is false, both pages
   // show a banner saying they are templates.

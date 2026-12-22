@@ -107,16 +107,16 @@ describe.skipIf(!process.env.DATABASE_URL)("reserveGeneration (database)", () =>
     expect((await getUsage(proByokOwnerId)).managed).toBe(0);
 
     const proManagedReservations = await Promise.all(
-      Array.from({ length: 50 }, () => reserveGeneration(proManagedOwnerId, "managed", proManaged))
+      Array.from({ length: 100 }, () => reserveGeneration(proManagedOwnerId, "managed", proManaged))
     );
-    expect(proManagedReservations).toHaveLength(50);
+    expect(proManagedReservations).toHaveLength(100);
     await expect(reserveGeneration(proManagedOwnerId, "managed", proManaged)).rejects.toMatchObject({ code: "LIMIT_REACHED" });
     expect((await getUsage(proManagedOwnerId)).byok).toBe(0);
 
     const ultraManagedReservations = await Promise.all(
-      Array.from({ length: 200 }, () => reserveGeneration(ultraManagedOwnerId, "managed", ultraManaged))
+      Array.from({ length: 500 }, () => reserveGeneration(ultraManagedOwnerId, "managed", ultraManaged))
     );
-    expect(ultraManagedReservations).toHaveLength(200);
+    expect(ultraManagedReservations).toHaveLength(500);
     await expect(reserveGeneration(ultraManagedOwnerId, "managed", ultraManaged)).rejects.toMatchObject({ code: "LIMIT_REACHED" });
 
     const ultraByokReservations = await Promise.all(

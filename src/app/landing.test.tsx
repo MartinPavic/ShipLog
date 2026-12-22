@@ -62,21 +62,21 @@ describe("landing page", () => {
     expect(out).toContain("5 generations / month with your own AI key");
     expect(out).toContain("50 generations / month with your own AI key");
     expect(out).toContain("Unlimited generations with your own AI key");
-    expect(out).toContain(`${siteConfig.pricing.currency}12`);
-    expect(out).toContain(`${siteConfig.pricing.currency}22`);
-    expect(out).not.toContain(`${siteConfig.pricing.currency}19`);
+    expect(out).toContain(`${siteConfig.pricing.currency}9`);
+    expect(out).toContain(`${siteConfig.pricing.currency}19`);
+    expect(out).not.toContain(`${siteConfig.pricing.currency}29`);
     expect(out).not.toContain(`${siteConfig.pricing.currency}29`);
   });
 
   it("builds paid copy and checkout payloads on the server for both AI modes", () => {
     expect(pricingSectionContent().byok).toEqual({
       pro: {
-        price: 12,
+        price: 9,
         highlights: ["5 projects", "50 generations / month with your own AI key"],
         checkout: { tier: "pro", aiMode: "byok" },
       },
       ultra: {
-        price: 22,
+        price: 19,
         highlights: ["Unlimited projects", "Unlimited generations with your own AI key"],
         checkout: { tier: "ultra", aiMode: "byok" },
       },
@@ -85,12 +85,12 @@ describe("landing page", () => {
     expect(pricingSectionContent().managed).toEqual({
       pro: {
         price: 19,
-        highlights: ["5 projects", "50 managed-AI generations / month"],
+        highlights: ["5 projects", "100 managed-AI generations / month"],
         checkout: { tier: "pro", aiMode: "managed" },
       },
       ultra: {
         price: 29,
-        highlights: ["Unlimited projects", "200 managed-AI generations / month"],
+        highlights: ["Unlimited projects", "500 managed-AI generations / month"],
         checkout: { tier: "ultra", aiMode: "managed" },
       },
     });

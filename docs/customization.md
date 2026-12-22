@@ -51,8 +51,8 @@ Code identifiers such as the `shipLogs` table are internal and do not need to ch
 - **No paywall at all:** set `BILLING_ENABLED=false`.
 - **Switch features off:** use the [feature flags](configuration.md#feature-flags).
 
-Before changing managed-AI caps, check what a generation costs you with your chosen model; defaults are 50/month on
-Pro Managed AI and 200/month on Ultra Managed AI.
+Before changing managed-AI caps, check what a generation costs you with your chosen model; defaults are 100/month on
+Pro Managed AI and 500/month on Ultra Managed AI.
 
 ## Templates
 

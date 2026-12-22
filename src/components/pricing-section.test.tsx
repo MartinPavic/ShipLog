@@ -63,8 +63,8 @@ beforeEach(() => {
 describe("PricingSection", () => {
   it("switches paid prices and exact caps when selecting Managed AI", () => {
     const byok = render("signed-in", true);
-    expect(byok).toContain("Upgrade to Pro — €12/mo");
-    expect(byok).toContain("Upgrade to Ultra — €22/mo");
+    expect(byok).toContain("Upgrade to Pro — €9/mo");
+    expect(byok).toContain("Upgrade to Ultra — €19/mo");
     expect(byok).toContain("50 generations / month with your own AI key");
     expect(byok).toContain("Unlimited generations with your own AI key");
 
@@ -72,15 +72,15 @@ describe("PricingSection", () => {
     const managed = render("signed-in", true);
     expect(managed).toContain("Upgrade to Pro — €19/mo");
     expect(managed).toContain("Upgrade to Ultra — €29/mo");
-    expect(managed).toContain("50 managed-AI generations / month");
-    expect(managed).toContain("200 managed-AI generations / month");
+    expect(managed).toContain("100 managed-AI generations / month");
+    expect(managed).toContain("500 managed-AI generations / month");
   });
 
   it("posts tier and aiMode checkout payloads for both paid cards with no price id", async () => {
     render("signed-in", true);
 
-    await state.buttons["Upgrade to Pro — €12/mo"]?.();
-    await state.buttons["Upgrade to Ultra — €22/mo"]?.();
+    await state.buttons["Upgrade to Pro — €9/mo"]?.();
+    await state.buttons["Upgrade to Ultra — €19/mo"]?.();
 
     state.buttons["Managed AI"]?.();
     render("signed-in", true);
@@ -98,9 +98,8 @@ describe("PricingSection", () => {
     const out = render("signed-in", false);
     expect(out).not.toContain("Managed AI");
     expect(out).not.toContain("BYOK");
-    expect(out).toContain("Upgrade to Pro — €12/mo");
-    expect(out).toContain("Upgrade to Ultra — €22/mo");
-    expect(out).not.toContain("€19/mo");
+    expect(out).toContain("Upgrade to Pro — €9/mo");
+    expect(out).toContain("Upgrade to Ultra — €19/mo");
     expect(out).not.toContain("€29/mo");
   });
 });

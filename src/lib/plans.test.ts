@@ -29,7 +29,7 @@ describe("limitsFor paid variants", () => {
     expect(limitsFor("pro", "user_1", "managed")).toMatchObject({
       maxProjects: 5,
       byokGenerationsPerMonth: 0,
-      managedGenerationsPerMonth: 50,
+      managedGenerationsPerMonth: 100,
     });
 
     expect(limitsFor("ultra", "user_1", "byok")).toMatchObject({
@@ -41,7 +41,7 @@ describe("limitsFor paid variants", () => {
     expect(limitsFor("ultra", "user_1", "managed")).toMatchObject({
       maxProjects: Infinity,
       byokGenerationsPerMonth: 0,
-      managedGenerationsPerMonth: 200,
+      managedGenerationsPerMonth: 500,
     });
   });
 

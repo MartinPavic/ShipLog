@@ -30,7 +30,7 @@ const PAID_FEATURES = {
 
 const PRO_MANAGED_LIMITS: PlanLimits = {
   maxProjects: 5,
-  managedGenerationsPerMonth: 50,
+  managedGenerationsPerMonth: 100,
   byokGenerationsPerMonth: 0,
   visibleLogs: Infinity,
   ...PAID_FEATURES,
@@ -44,7 +44,7 @@ const PRO_BYOK_LIMITS: PlanLimits = {
 
 const ULTRA_MANAGED_LIMITS: PlanLimits = {
   maxProjects: Infinity,
-  managedGenerationsPerMonth: 200,
+  managedGenerationsPerMonth: 500,
   byokGenerationsPerMonth: 0,
   visibleLogs: Infinity,
   ...PAID_FEATURES,

@@ -89,7 +89,7 @@ describe("planHighlights", () => {
       "Share links and public changelog",
     ]);
     const pro = planHighlights("pro");
-    expect(pro).toContain("50 managed-AI generations / month");
+    expect(pro).toContain("100 managed-AI generations / month");
     expect(pro).toContain("Teams with organizations");
     expect(pro).toContain("PDF export");
   });

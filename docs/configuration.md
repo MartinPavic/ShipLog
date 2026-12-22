@@ -58,7 +58,7 @@ Defined in [`src/lib/plans.ts`](../src/lib/plans.ts) and enforced on the server.
 | --- | --- | --- | --- |
 | Projects | 1 | 5 | Unlimited |
 | BYOK generations per month | 5 | 50 / 0 | Unlimited / 0 |
-| Managed-AI generations per month | 0 | 0 / 50 | 0 / 200 |
+| Managed-AI generations per month | 0 | 0 / 100 | 0 / 500 |
 | Visible logs per project | 10 newest | All | All |
 | Scheduling, delivery, PDF export, teams | No | Yes | Yes |
 | Share links and public changelog | Yes | Yes | Yes |

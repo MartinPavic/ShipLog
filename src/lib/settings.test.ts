@@ -95,7 +95,7 @@ describe.skipIf(!process.env.DATABASE_URL)("getSetupStatus (database)", () => {
     const proManaged = await getSetupStatus({ ownerId: ownerIds.proManaged, userId: userIds.proManaged });
     expect(proManaged.plan).toBe("pro");
     expect(proManaged.aiMode).toBe("managed");
-    expect(proManaged.usage).toEqual({ used: 8, limit: 50 });
+    expect(proManaged.usage).toEqual({ used: 8, limit: 100 });
 
     const ultraByok = await getSetupStatus({ ownerId: ownerIds.ultraByok, userId: userIds.ultraByok });
     expect(ultraByok.plan).toBe("ultra");
@@ -105,7 +105,7 @@ describe.skipIf(!process.env.DATABASE_URL)("getSetupStatus (database)", () => {
     const ultraManaged = await getSetupStatus({ ownerId: ownerIds.ultraManaged, userId: userIds.ultraManaged });
     expect(ultraManaged.plan).toBe("ultra");
     expect(ultraManaged.aiMode).toBe("managed");
-    expect(ultraManaged.usage).toEqual({ used: 23, limit: 200 });
+    expect(ultraManaged.usage).toEqual({ used: 23, limit: 500 });
   });
 
   it("marks managed subscriptions as not ready when the managed key is missing", async () => {
